@@ -1,0 +1,49 @@
+name: daily-pipeline
+
+on:
+  schedule:
+    # 03:20 UTC every day (05:20 in Cairo).
+    - cron: "20 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-pipeline
+  cancel-in-progress: false
+
+jobs:
+  run-pipeline:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run the pipeline (bronze, silver, gold, data quality gate)
+        run: python -m pipeline.run
+
+      - name: Run the test suite
+        run: python -m pytest -q
+
+      - name: Commit the new partition and outputs
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data
+          if git diff --cached --quiet; then
+            echo "No data changes to commit."
+          else
+            git commit -m "data: daily run $(date -u +%Y-%m-%d)"
+            git push
+          fi
