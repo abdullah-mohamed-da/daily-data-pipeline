@@ -1,0 +1,4 @@
+location_key,location_id,location_name,country,latitude,longitude,timezone
+-1,unknown,Unknown,Unknown,,,UTC
+1,cairo-eg,Cairo,Egypt,30.0444,31.2357,Africa/Cairo
+2,alexandria-eg,Alexandria,Egypt,31.2001,29.9187,Africa/Cairo
