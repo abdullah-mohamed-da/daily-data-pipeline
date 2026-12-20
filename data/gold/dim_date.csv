@@ -15,3 +15,4 @@ date_key,date,year,month,day,weekday_name,is_weekend
 9847,2026-12-17,2026,12,17,Thursday,0
 9848,2026-12-18,2026,12,18,Friday,0
 9849,2026-12-19,2026,12,19,Saturday,1
+9850,2026-12-20,2026,12,20,Sunday,1
